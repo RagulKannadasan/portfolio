@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ragul Kannadasan — Frontend Developer</title>
 <meta name="description" content="Portfolio of Ragul Kannadasan, Frontend Developer specializing in the MERN stack.">
+<script>
+  (function(){
+    var saved = localStorage.getItem('portfolio-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved || (systemDark ? 'dark' : 'light'));
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -668,16 +675,31 @@
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   window.addEventListener('resize', () => { if (window.innerWidth > 860) closeMenu(); });
 
-  // Theme toggle with persistence
+  // Theme: follow system preference by default, allow manual toggle override
   const root = document.documentElement;
   const toggleBtn = document.getElementById('themeToggle');
+  const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const applyTheme = (theme) => root.setAttribute('data-theme', theme);
+
   const saved = localStorage.getItem('portfolio-theme');
-  if (saved) root.setAttribute('data-theme', saved);
+  if (saved) {
+    applyTheme(saved);
+  } else if (systemThemeQuery) {
+    applyTheme(systemThemeQuery.matches ? 'dark' : 'light');
+  }
+
+  if (systemThemeQuery) {
+    systemThemeQuery.addEventListener('change', (e) => {
+      if (!localStorage.getItem('portfolio-theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+  }
 
   toggleBtn.addEventListener('click', () => {
     const current = root.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    applyTheme(next);
     localStorage.setItem('portfolio-theme', next);
   });
 
