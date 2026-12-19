@@ -58,7 +58,7 @@
     overflow-x:hidden;
   }
   a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
+  img{max-width:100%; height:auto; display:block;}
   ::selection{background:var(--accent); color:#fff;}
 
   .skip-link{
@@ -171,10 +171,7 @@
     .hero-sub{margin-bottom:24px;}
     .hero-cta-row .cta-btn, .hero-cta-row .btn-outline{flex:1 1 auto; justify-content:center;}
     .hero-stats{gap:22px; margin-top:32px;}
-    .portrait-wrap{padding-top:26px;}
-    .portrait-blob{width:min(78%, 300px);}
-    .status-chip{position:static; margin:0 auto 18px; width:fit-content;}
-    .hire-pill{width:82px; height:82px; font-size:.6rem; left:6px; bottom:6px;}
+    .portrait-pic{width:min(82%, 300px);}
     .name-band{margin-top:26px; padding:2px 0 10px;}
     section{padding:56px 0;}
     section.tight{padding:44px 0;}
@@ -234,43 +231,14 @@
   .stat span{font-size:.76rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em;}
 
   /* portrait */
-  .portrait-wrap{position:relative; display:flex; justify-content:center; align-items:flex-start; padding-top:6px;}
-  .portrait-blob{
-    position:relative; width:min(100%, 380px); aspect-ratio:1/1.08; border-radius:50% 50% 46% 46%/54% 54% 46% 46%;
-    background:radial-gradient(circle at 35% 30%, var(--accent) 0%, var(--accent-2) 55%, transparent 75%);
-    display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
-  }
-  .portrait-blob .avatar{
-    width:78%; aspect-ratio:1/1; border-radius:50%;
-    background:var(--bg-raised); border:2px solid rgba(255,255,255,.15);
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--display); font-size:4.2rem; color:var(--text);
-    margin-bottom:-4%;
-  }
-  .hire-pill{
-    position:absolute; left:-14px; bottom:14px;
-    width:104px; height:104px; border-radius:50%;
-    background:var(--bg); border:1.5px solid var(--border);
-    display:flex; align-items:center; justify-content:center; text-align:center;
-    font-family:var(--mono); font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em;
+  .portrait-wrap{position:relative; display:flex; flex-direction:column; justify-content:flex-start; align-items:center; align-self:start; padding-top:60px;}
+  @media (max-width:900px){.portrait-wrap{padding-top:0;}}
+  .portrait-pic{display:block; width:min(100%, 360px); aspect-ratio:1/1;}
+  .portrait-photo{
+    width:100%; height:100%; aspect-ratio:1/1;
+    border-radius:var(--radius); object-fit:cover; object-position:center top;
+    border:1px solid var(--border);
     box-shadow:var(--shadow);
-    animation:spin 16s linear infinite;
-  }
-  .hire-pill span{display:block;}
-  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion: reduce){.hire-pill{animation:none;}}
-
-  .status-chip{
-    position:absolute; top:10px; right:-6px;
-    display:flex; align-items:center; gap:7px;
-    background:var(--bg-raised); border:1px solid var(--border); border-radius:999px;
-    padding:8px 14px; font-size:.72rem; font-weight:600; box-shadow:var(--shadow);
-  }
-  .status-chip .live-dot{width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:ping 2s infinite;}
-  @keyframes ping{
-    0%{box-shadow:0 0 0 0 rgba(61,220,132,.55);}
-    70%{box-shadow:0 0 0 8px rgba(61,220,132,0);}
-    100%{box-shadow:0 0 0 0 rgba(61,220,132,0);}
   }
 
   /* giant name */
@@ -454,11 +422,10 @@
         </div>
 
         <div class="portrait-wrap reveal">
-          <div class="status-chip"><span class="live-dot"></span>Available for work</div>
-          <div class="portrait-blob">
-            <div class="avatar">RK</div>
-          </div>
-          <div class="hire-pill"><span>✦ HIRE ME NOW ✦</span></div>
+          <picture class="portrait-pic">
+            <source srcset="assets/profile.webp" type="image/webp"/>
+            <img class="portrait-photo" src="assets/profile.jpg" width="784" height="784" alt="Ragul Kannadasan" decoding="async" fetchpriority="high"/>
+          </picture>
         </div>
       </div>
 
@@ -479,7 +446,7 @@
         <p class="lead">A passionate and detail-oriented Frontend Developer with hands-on experience in the MERN stack. Adept at building responsive, user-friendly web applications and optimizing UI/UX performance.</p>
         <p>Strong problem-solving skills with a continuous learning mindset — eager to architect scalable applications and contribute to innovative tech teams.</p>
         <dl class="about-facts" style="margin-top:26px;">
-          <div class="fact"><dt>Location</dt><dd>Orathanadu, Tamil Nadu</dd></div>
+          <div class="fact"><dt>Location</dt><dd>Chennai, Tamil Nadu</dd></div>
           <div class="fact"><dt>Email</dt><dd><a href="mailto:ragulkannadasan@gmail.com">ragulkannadasan@gmail.com</a></dd></div>
           <div class="fact"><dt>Phone</dt><dd><a href="tel:+916374279490">+91 63742 79490</a></dd></div>
           <div class="fact"><dt>Languages</dt><dd>English, Tamil</dd></div>
@@ -496,7 +463,7 @@
           <div class="eyebrow"><span class="sq"></span>02 — Skills</div>
           <h2 class="section-title">Tools I build with</h2>
         </div>
-        <span class="section-num">08 total</span>
+        <span class="section-num">09 total</span>
       </div>
       <div class="skills-wrap reveal" id="skills-grid"></div>
     </div>
@@ -644,7 +611,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Skills
-  const skills = ['HTML','CSS','Bootstrap','JavaScript','React','Node.js','Express.js','MongoDB'];
+  const skills = ['HTML','CSS','Bootstrap','JavaScript','React','Node.js','Express.js','MongoDB','Linux'];
   const grid = document.getElementById('skills-grid');
   skills.forEach(s => {
     const chip = document.createElement('span');
