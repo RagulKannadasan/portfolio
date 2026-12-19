@@ -26,7 +26,7 @@
     --text:#f5f2ee;
     --text-dim:#a3a3a3;
     --text-faint:#6b6b6b;
-    --ghost-text:#333333;
+    --ghost-text:#8a8680;
     --shadow:0 20px 50px -20px rgba(0,0,0,.6);
   }
   html[data-theme="light"]{
@@ -37,7 +37,7 @@
     --text:#161513;
     --text-dim:#5c584f;
     --text-faint:#8a8578;
-    --ghost-text:#e5e0d5;
+    --ghost-text:#6e6960;
     --shadow:0 20px 50px -22px rgba(30,20,10,.18);
   }
 
@@ -236,8 +236,8 @@
   .portrait-pic{display:block; width:min(100%, 360px); aspect-ratio:1/1;}
   .portrait-photo{
     width:100%; height:100%; aspect-ratio:1/1;
-    border-radius:var(--radius); object-fit:cover; object-position:center top;
-    border:1px solid var(--border);
+    border-radius:50%; object-fit:cover; object-position:center 20%;
+    border:3px solid var(--border);
     box-shadow:var(--shadow);
   }
 
@@ -304,18 +304,19 @@
   .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px;}
   .project-card{
     background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--radius);
-    padding:28px; display:flex; flex-direction:column; gap:14px;
+    padding:28px; display:flex; flex-direction:column; gap:14px; cursor:pointer;
     transition:transform .18s, border-color .18s, box-shadow .18s;
   }
   .project-card:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--shadow);}
+  .project-card:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
   .project-num{font-family:var(--mono); font-size:.75rem; color:var(--text-faint);}
   .project-link{
     width:34px; height:34px; border-radius:50%; border:1px solid var(--border);
     display:flex; align-items:center; justify-content:center; font-size:.9rem; color:var(--text);
-    transition:background .15s, transform .15s;
+    transition:background .15s, color .15s, transform .15s;
   }
-  .project-link:hover{background:var(--accent); color:#fff; transform:rotate(45deg);}
+  .project-card:hover .project-link{background:var(--accent); color:#fff; transform:rotate(45deg);}
   .project-title{font-family:var(--display); font-weight:400; font-size:1.2rem;}
   .tag-row{display:flex; flex-wrap:wrap; gap:6px;}
   .tag{font-family:var(--mono); font-size:.68rem; color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); padding:4px 10px; border-radius:999px;}
@@ -323,6 +324,12 @@
   .project-card ul{margin:0; padding-left:16px; color:var(--text-dim); font-size:.86rem;}
   .project-card li{margin-bottom:5px;}
   .project-card li::marker{color:var(--accent);}
+  .project-url{
+    margin-top:auto; padding-top:14px; border-top:1px solid var(--border);
+    font-family:var(--mono); font-size:.74rem; color:var(--accent);
+    overflow-wrap:anywhere;
+  }
+  .project-card:hover .project-url{text-decoration:underline;}
 
   /* education */
   .edu-card{
@@ -508,10 +515,10 @@
 
       <div class="projects-grid reveal">
 
-        <div class="project-card">
+        <a class="project-card" href="https://porchelvanbuilders.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open Porchelvan Builders">
           <div class="project-top">
             <span class="project-num">01</span>
-            <a class="project-link" href="#" aria-label="Open Porchelvan Builders">↗</a>
+            <span class="project-link" aria-hidden="true">↗</span>
           </div>
           <div class="project-title">Porchelvan Builders</div>
           <div class="tag-row"><span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">Supabase</span></div>
@@ -520,12 +527,13 @@
             <li>Built a customer portal, landing page, and a robust Admin ERP suite.</li>
             <li>Engineered a scalable backend architecture, deployed on Render.</li>
           </ul>
-        </div>
+          <span class="project-url">porchelvanbuilders.onrender.com</span>
+        </a>
 
-        <div class="project-card">
+        <a class="project-card" href="https://runanddevelop.com" target="_blank" rel="noopener noreferrer" aria-label="Open RunAndDevelop">
           <div class="project-top">
             <span class="project-num">02</span>
-            <a class="project-link" href="#" aria-label="Open RunAndDevelop">↗</a>
+            <span class="project-link" aria-hidden="true">↗</span>
           </div>
           <div class="project-title">RunAndDevelop</div>
           <div class="tag-row"><span class="tag">React</span><span class="tag">Express.js</span><span class="tag">Firebase</span></div>
@@ -534,12 +542,13 @@
             <li>Built a modern, interactive PWA for community engagement.</li>
             <li>Leveraged Firestore for real-time sync and a seamless experience.</li>
           </ul>
-        </div>
+          <span class="project-url">runanddevelop.com</span>
+        </a>
 
-        <div class="project-card">
+        <a class="project-card" href="https://local-voice-codelab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Local Voice">
           <div class="project-top">
             <span class="project-num">03</span>
-            <a class="project-link" href="#" aria-label="Open Local Voice">↗</a>
+            <span class="project-link" aria-hidden="true">↗</span>
           </div>
           <div class="project-title">Local Voice</div>
           <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">MongoDB</span></div>
@@ -548,7 +557,8 @@
             <li>Built with TypeScript and Tailwind CSS for a modern UI.</li>
             <li>Integrated MongoDB; deployed full-stack on Vercel.</li>
           </ul>
-        </div>
+          <span class="project-url">local-voice-codelab.vercel.app</span>
+        </a>
 
       </div>
     </div>
